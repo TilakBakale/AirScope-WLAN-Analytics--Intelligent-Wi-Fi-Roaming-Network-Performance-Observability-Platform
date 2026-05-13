@@ -1,0 +1,8 @@
+# Wi-Fi Roaming & Performance Analysis Framework (Windows)
+dash>=2.14.0
+plotly>=5.18.0
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+psutil>=5.9.0
+PyYAML>=6.0.0

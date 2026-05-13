@@ -1,0 +1,70 @@
+# Configuration-driven thresholds and intervals (edit paths relative to project root)
+
+telemetry:
+  poll_interval_seconds: 3.0
+  netsh_command: "netsh wlan show interfaces"
+
+network:
+  ping_interval_seconds: 1.0
+  ping_timeout_seconds: 3.0
+  ping_targets:
+    - "8.8.8.8"
+    - "1.1.1.1"
+  gateway_ping: true
+
+throughput:
+  sample_interval_seconds: 2.0
+
+alerts:
+  rssi_weak_dbm: -70
+  rssi_critical_dbm: -75
+  latency_spike_ms: 150
+  packet_loss_percent_spike: 5.0
+  throughput_collapse_ratio: 0.35
+  sticky_client_minutes: 5
+  sticky_rssi_dbm: -75
+  ping_pong_window_seconds: 45
+  ping_pong_min_transitions: 3
+
+roaming:
+  min_samples_between_roams: 1
+
+database:
+  path: "data/wifi_perf.sqlite3"
+
+dashboard:
+  host: "127.0.0.1"
+  port: 8050
+  refresh_interval_ms: 3000
+  history_minutes: 120
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+reports:
+  output_dir: "exports"
+
+# Optional integrations (DNS/HTTP, netsh snapshots, WLAN event log, power)
+integrations:
+  reachability:
+    enabled: true
+    interval_seconds: 12.0
+    dns_targets:
+      - "google.com"
+      - "cloudflare.com"
+    http_targets:
+      - "https://www.msftconnecttest.com/connecttest.txt"
+    http_timeout_seconds: 10.0
+  wifi_snapshots:
+    enabled: true
+    interval_seconds: 90.0
+    run_networks_bssid: true
+  wlan_event_log:
+    enabled: true
+    interval_seconds: 15.0
+    log_name: "Microsoft-Windows-WLAN-AutoConfig/Operational"
+    max_events_per_poll: 100
+  power:
+    enabled: true
+    interval_seconds: 20.0
